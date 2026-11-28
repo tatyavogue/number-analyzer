@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% if language == "en" %}
+        <title>Number analyzer</title>
+        {% else %}
+        <title>Анализатор чисел</title>
+        {% endif %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+        
+    <body>
+        <div class="container">
+            <div class="page-header">
+            <form method="POST" class="language-switcher {% if language == 'ru' %}is-ru{% endif %}"> 
+                <button type="submit" name="language" value="en" class="{% if language == 'en' %}active{% endif %}">EN</button>
+                <button type="submit" name="language" value="ru" class="{% if language == 'ru' %}active{% endif %}">RU</button>
+                <input type="hidden" name="action" value="change_language">
+            </form>
+            <header>
+            {% if language == "en" %}
+            <h1>Number analyzer</h1>
+            {% else %}
+            <h1>Анализатор чисел</h1>
+            {% endif %}
+
+            {% if language == "en" %}
+            <p class="subtitle">Enter two numbers for analysis</p>
+            {% else %}
+            <p class="subtitle">Введите два числа для анализа</p>
+            {% endif %}
+            </header>
+        </div>
+
+        <main>
+            <form method="POST">
+                <input type="hidden" name="action" value="analyze">
+                <fieldset>
+                    {% if language == "en" %}
+                    <legend>Numbers for analysis</legend>
+                    {% else %}
+                    <legend>Числа для анализа</legend>
+                    {% endif %}
+                    
+                {% if language == "en" %}
+                <label for="num1">First number</label> 
+                {% else %}
+                <label for="num1">Первое число</label> 
+                {% endif %}
+                
+                <input type="number" id="num1" name="num1" step="any" required>
+                
+                {% if language == "en" %}
+                <label for="num2">Second number</label>
+                {% else %}
+                <label for="num2">Второе число</label>
+                {% endif %}
+                <input type="number" id="num2" name="num2" step="any" required>
+                
+            </fieldset>
+            
+                {% if language == "en" %}
+                <button type="submit">Analyse</button>
+                {% else %}
+                <button type="submit">Анализировать</button>
+                {% endif %}
+            </form>
+            
+            {% if total is not none %}
+            <section class="results" aria-labelledby="results-heading">
+                
+                {% if language == "en" %}
+                <h2 id="results-heading">Results of analysis</h2>
+                {% else %}
+                <h2 id="results-heading">Результаты анализа</h2>
+                {% endif %}
+                <section class="result-group">
+                    {% if language == "en" %}
+                    <h3>Arithmetic</h3>
+                    {% else %}
+                    <h3>Арифметика</h3>
+                    {% endif %}
+                    {% if language == "en" %}
+                    <p>Amount: {{ total }}</p>
+                    {% else %}
+                    <p>Сумма: {{ total }}</p>
+                    {% endif %}
+                    {% if language == "en" %}
+                    <p>Difference: {{ difference }}</p>
+                    {% else %}
+                    <p>Разность: {{ difference }}</p>
+                    {% endif %}
+                    {% if language == "en" %}
+                    <p>Multiplication: {{ multiplication }}</p>
+                    {% else %}
+                    <p>Умножение: {{ multiplication }}</p>
+                    {% endif %}
+                    {% if language == "en" %}
+                    <p>Division: {{ division }}</p>
+                    {% else %}
+                    <p>Деление: {{ division }}</p>
+                    {% endif %}
+                </section>
+                
+                <section class="result-group">
+                    {% if language == "en" %}
+                    <h3>Comparison</h3>
+                    {% else %}
+                    <h3>Сравнение</h3>
+                    {% endif %}
+                    <p>{{ comparison }}</p>
+                </section>
+                
+                <section class="result-group">
+                    {% if language == "en" %}
+                    <h3>Evenness</h3>
+                    {% else %}
+                    <h3>Чётность</h3>
+                    {% endif %}
+                    
+                    {% if language == "en" %}
+                    <p>First number: {{ parity1 }}</p>
+                    {% else %}
+                    <p>Первое число: {{ parity1 }}</p>
+                    {% endif %}
+                    
+                    {% if language == "en" %}
+                    <p>Second number: {{ parity2 }}</p>
+                    {% else %}
+                    <p>Второе число: {{ parity2 }}</p>
+                    {% endif %}
+                </section>
+    
+            </section>
+            {% endif %}
+    
+        </main>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+    
+    </html>
